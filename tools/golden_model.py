@@ -18,9 +18,13 @@ After L3 a global average over time and an argmax give the class.
 from __future__ import annotations
 import argparse
 import json
+import sys
 from pathlib import Path
 import numpy as np
 import torch
+
+# Direct script execution only adds tools/ to the module search path.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "model"))
 from train_qat import SCGNet
 
 
